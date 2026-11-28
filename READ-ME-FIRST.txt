@@ -1,0 +1,45 @@
+WEBSITE UPDATE — 20 OCTOBER 2026
+
+For your EXISTING working website, upload ONLY the three files inside UPLOAD-ONLY.
+Do not delete your repository or upload the entire package.
+
+Changes:
+- English main menu and teaching section navigation: Teaching & Courses.
+- Persian equivalent: تدریس و دوره‌ها
+- Vellum House introductory paragraph: “My business” becomes “Vellum House”.
+- Added Cambridge School, Nikoo International School, Dr. Hesabi School,
+  Day Bilingual School and Aabsal Smart High School to the first teaching
+  experience item in both languages. Existing Glocal and Hakim roles retained.
+- Previously approved Scholar icons and revised form wording carried forward.
+
+GITHUB STEPS
+1. Extract this ZIP on your computer.
+2. Open your reyhanehvojoudi.github.io repository on GitHub.
+3. Open the publishing folder where your existing index.html is located.
+4. Choose Add file > Upload files.
+5. Open UPLOAD-ONLY on your computer. Drag its THREE FILES into GitHub:
+   index.html, fa.html, script.js.
+   Upload the files themselves, not the enclosing folder or ZIP.
+6. Enter this commit message:
+   Update Teaching & Courses navigation and teaching experience
+7. Commit to the branch that currently publishes your website.
+8. Wait for the latest Pages deployment to finish successfully.
+9. Open the website and press Ctrl + Shift + R.
+10. Check the English/Persian menus, the first teaching experience item,
+    the Vellum House introduction and an enquiry button.
+
+KEEP YOUR EXISTING form-config.js, forms.js, CNAME and assets IN GITHUB.
+No Google Apps Script, Google Sheet, DNS or domain changes are needed.
+
+PACKAGE CONTENTS
+UPLOAD-ONLY: the three files needed for this update.
+site: full website source assembled from your uploaded backup plus the approved
+      Scholar/form wording updates and today's edits.
+google-setup, qa, START-HERE.md: original setup/reference files from your backup.
+
+IMPORTANT ABOUT THE FULL SOURCE BACKUP
+The uploaded backup has a BLANK endpoint in site/form-config.js and no CNAME.
+It is NOT a complete backup of your current live configuration.
+For a fresh full deployment, first copy your working form-config.js and CNAME
+from GitHub into site. For this update, use UPLOAD-ONLY instead; this preserves
+those working files automatically. Do not rerun the original Google setup guide.
