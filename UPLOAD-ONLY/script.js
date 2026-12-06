@@ -40,7 +40,7 @@ function showView(moveFocus=false){
   document.body.classList.toggle('home-view',!view);
   viewLinks.replaceChildren();
   (groups[view]||[]).forEach(([anchor,label])=>{
-    const link=document.createElement('a');link.href='#'+anchor;link.textContent=label;
+    const link=document.createElement('a');link.href=anchor==='vellum-house'?'https://vhouse.ir/':'#'+anchor;link.textContent=label;
     if(anchor===id)link.setAttribute('aria-current','location');
     viewLinks.append(link);
   });
