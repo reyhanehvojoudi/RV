@@ -284,7 +284,8 @@ main .hero-copy .recent{max-width:640px;margin-inline:auto}
 #contact .booking .button{text-wrap:balance}
 @media(min-width:761px) and (max-width:980px){.hero .eyebrow>*+*:before{content:none}.hero .hero-copy .eyebrow{gap:4px 18px}}
 
-/* Justify paragraphs, with natural final lines in the document direction. */
+/* Keep desktop justification, but let words space naturally on narrow screens. */
+@media (min-width:981px){
 main section p:not(.eyebrow,.journal,.authors,.vh-tagline,.card-foot,.booking p,.instagram-bar p),
 .enquiry-dialog #enquiry-hint,footer details p{
   text-align:justify;
@@ -296,6 +297,7 @@ html[lang=en] main section p:not(.eyebrow,.journal,.authors,.vh-tagline){
   hyphens:auto;
   hyphenate-limit-chars:8 4 3;
 }
+ }
 main .hero-copy :is(p.hero-line,p.hero-intro,p.hero-intro.recent){
   max-width:620px;
   margin-inline:auto;
@@ -304,3 +306,17 @@ main .hero-copy :is(p.hero-line,p.hero-intro,p.hero-intro.recent){
 }
 main .hero-copy .recent .phrase{display:inline;white-space:nowrap}
 main .vh-heading>p[id],main .vh-consultation p{max-width:620px;margin-inline:auto}
+
+@media (max-width:980px){
+  main section p:not(.eyebrow,.journal,.authors,.vh-tagline,.card-foot,.booking p,.instagram-bar p),
+  .enquiry-dialog #enquiry-hint,footer details p{
+    text-align:start;
+    text-align-last:auto;
+    text-wrap:pretty;
+    overflow-wrap:break-word;
+  }
+  main .hero-copy :is(p.hero-line,p.hero-intro,p.hero-intro.recent){
+    text-align:center;
+    text-wrap:balance;
+  }
+}
