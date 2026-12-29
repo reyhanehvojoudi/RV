@@ -83,3 +83,9 @@ document.querySelectorAll('.fold').forEach(f=>f.addEventListener('toggle',()=>{
   });
   update();
 })();
+
+document.querySelectorAll('.still img').forEach(img=>{
+ const hide=()=>{img.hidden=true};
+ img.addEventListener('error',hide);
+ if(img.complete&&!img.naturalWidth)hide();
+});
