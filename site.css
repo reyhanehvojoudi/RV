@@ -324,3 +324,12 @@ main .vh-heading>p[id],main .vh-consultation p{max-width:620px;margin-inline:aut
     text-wrap:balance;
   }
 }
+
+/* Keep the contact list clear of floating controls on phones. */
+.topics button span+span{display:flex;flex:none}
+@media (max-width:980px){
+  #contact .topics{grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
+  #contact .topics button{border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:16px 4px;min-height:60px}
+  #contact .topics button:hover,#contact .topics button:focus-visible{color:var(--gold);background:#e6ba830a}
+  .contact-page .back-to-top{position:static;margin:0 auto calc(22px + env(safe-area-inset-bottom))}
+}
