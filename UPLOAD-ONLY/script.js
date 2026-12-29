@@ -9,65 +9,27 @@ nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu)
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&nav.classList.contains('open')){closeMenu();toggle.focus();}});
 document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(item=>{const selected=item===button;item.classList.toggle('active',selected);item.setAttribute('aria-pressed',String(selected));});document.querySelectorAll('.paper').forEach(paper=>{paper.hidden=button.dataset.filter!=='all'&&paper.dataset.status!==button.dataset.filter;});}));
 
-// Hash navigation keeps each of the three main paths focused and linkable.
-const sections=[...document.querySelectorAll('main>section[data-view]')];
-const home=document.querySelector('#home');
-const toolbar=document.querySelector('.view-toolbar');
-const viewLinks=document.querySelector('.view-links');
-const groups=isPersian?{
- about:[['about','دربارهٔ من']],
- research:[['research','حوزه‌های پژوهشی'],['publications','مقالات'],['journey','سوابق پژوهشی'],['achievements','دستاوردها'],['skills','مهارت‌ها']],
- science:[['stories','ویدئوهای علمی'],['filyc','فیلم و فیزیک | FilYc'],['tr-bookclub','باشگاه کتاب TR']],
- teaching:[['teaching','تدریس و دوره‌ها'],['teaching-approach','تجربه و رویکرد آموزشی'],['teaching-consultation','ارزیابی و مشاوره']],
- business:[['vellum-house','آشنایی با ولوم هاوس'],['vh-services','خدمات'],['vh-roadmap','مسیر همکاری'],['vh-consultation','مشاورهٔ اولیه']],
- contact:[['contact','تماس']]
-}:{
- about:[['about','About Me']],
- research:[['research','Research Areas'],['publications','Publications'],['journey','Research Experience'],['achievements','Achievements'],['skills','Skills']],
- science:[['stories','Science Videos'],['filyc','Film & Physics · FilYc'],['tr-bookclub','TR Book Club']],
- teaching:[['teaching','Teaching & Courses'],['teaching-approach','Experience & Approach'],['teaching-consultation','Assessment & Consultation']],
- business:[['vellum-house','Overview'],['vh-services','Services'],['vh-roadmap','The Roadmap'],['vh-consultation','Initial Consultation']],
- contact:[['contact','Contact']]
-};
-function showView(moveFocus=false){
-  const id=location.hash.slice(1)||'home';
-  const anchor=document.getElementById(id);
-  const target=anchor?.closest('main>section[data-view]');
-  const view=target?.dataset.view;
-  home.hidden=Boolean(view);
-  sections.forEach(section=>{section.hidden=section.dataset.view!==view;});
-  toolbar.hidden=!view;
-  document.body.classList.toggle('home-view',!view);
-  viewLinks.replaceChildren();
-  (groups[view]||[]).forEach(([anchor,label])=>{
-    const link=document.createElement('a');link.href=anchor==='vellum-house'?'https://vhouse.ir/':'#'+anchor;link.textContent=label;
-    if(anchor===id)link.setAttribute('aria-current','location');
-    viewLinks.append(link);
-  });
-  nav.querySelectorAll('a[href^="#"]').forEach(link=>{
-    const linkedSection=document.getElementById(link.hash.slice(1))?.closest('main>section[data-view]');
-    if(view && linkedSection?.dataset.view===view)link.setAttribute('aria-current','location');
-    else link.removeAttribute('aria-current');
-  });
-  closeMenu();
-  if(moveFocus){
-    const element=(target && anchor)||home;
-    const heading=element.matches('h1,h2,h3,h4')?element:element.querySelector('h1,h2,h3,h4');
-    if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
-    requestAnimationFrame(()=>{
-      if(target){element.scrollIntoView({block:'start',behavior:'instant'});}
-      else window.scrollTo({top:0,behavior:'instant'});
-    });
-  }
+const routes={"home": "home", "research": "research", "interests": "research", "journey": "research", "skills": "research", "publications": "research", "honours": "research", "achievements": "research", "about": "about", "beginnings": "about", "mentor": "about", "outside": "about", "vellum-house": "vellum-house", "vh-services": "vellum-house", "vh-roadmap": "vellum-house", "vh-consultation": "vellum-house", "management": "vellum-house", "founder": "vellum-house", "stories": "science-media", "beyond": "science-media", "filyc": "science-media", "tr-bookclub": "science-media", "teaching": "education", "teaching-approach": "education", "teaching-consultation": "education", "contact": "contact"};
+function followSection(){
+ const id=location.hash.slice(1);
+ const anchor=document.getElementById(id);
+ if(!anchor && routes[id]){
+  const page=routes[id]==='home'?(isPersian?'fa.html':'./'):routes[id]+(isPersian?'-fa':'')+'.html';
+  if(new URL(page,location.href).pathname!==location.pathname)location.replace(page+location.hash);
+  return;
+ }
+ document.querySelectorAll('[data-language]').forEach(a=>a.hash=location.hash);
+ if(!anchor)return;
+ const detail=anchor.closest('details');
+ if(detail)detail.open=true;
+ if(id==='publications')document.querySelector('[data-filter=all]')?.click();
+ if(detail)requestAnimationFrame(()=>anchor.scrollIntoView({block:'start'}));
 }
-window.addEventListener('hashchange',()=>showView(true));
-showView(Boolean(location.hash));
-
-// Keep the current section when changing language; both pages also work without JavaScript.
-function syncLanguageLinks(){document.querySelectorAll('[data-language]').forEach(link=>{link.href=(link.dataset.language==='fa'?'fa.html':'index.html')+location.hash;});}
-window.addEventListener('hashchange',syncLanguageLinks);
-syncLanguageLinks();
-
+window.addEventListener('hashchange',followSection);
+followSection();
+document.querySelectorAll('.fold').forEach(f=>f.addEventListener('toggle',()=>{
+ if(!f.open && location.hash==='#'+f.id)history.replaceState(null,'',location.pathname);
+}));
 // Quick, accessible return to the top without changing the current category.
 (() => {
   const button = document.createElement('button');
