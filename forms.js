@@ -9,8 +9,9 @@
     error:'دریافت درخواست شما تأیید نشد. لطفاً دوباره روی «ارسال درخواست» بزنید یا از طریق تلگرام تماس بگیرید.',
     setup:'فرم در حال حاضر در دسترس نیست. لطفاً از طریق تلگرام تماس بگیرید.',telegram:'تماس در تلگرام',
     invalid:'لطفاً شمارهٔ تماس را همراه با کد کشور وارد کنید.',
-    types:{general:'سایر درخواست‌ها',teaching:'کلاس آنلاین یا ارزیابی اولیه',vellum:'مشاورهٔ ولوم هاوس',collaboration:'همکاری پژوهشی یا رسانه‌ای'},
-    hints:{general:'در چند جمله بنویسید چه کمکی از من برمی‌آید.',teaching:'درس یا زبان موردنظر، سطح فعلی، هدف و زمان‌های مناسب برای کلاس را بنویسید.',vellum:'مقطع تحصیلی، هدف و مهلت‌های مهم را بنویسید. اگر برای شخص دیگری درخواست می‌دهید، نسبت خود را با او ذکر کنید.',collaboration:'نوع همکاری، موضوع و تاریخ یا مهلت پیشنهادی را بنویسید.'}
+    types:{"research": "فرصت‌ها و همکاری‌های پژوهشی", "media": "رسانه، پادکست و مصاحبه", "brand": "همکاری با برندها و اسپانسرینگ", "events": "سخنرانی، رویدادها و مشاورهٔ علمی", "education": "آموزش و مشاورهٔ تحصیلی", "general": "سایر درخواست‌ها"},
+    fields:{"research": "دانشگاه یا گروه پژوهشی", "media": "نام برنامه یا رسانه", "brand": "نام برند یا آژانس", "events": "نام رویداد یا پروژه", "education": "پایه یا مقطع تحصیلی", "general": "موضوع"},
+    hints:{"research": "روی چه مسئله‌ای کار می‌کنید و چه نوع همکاری‌ای در نظر دارید؟", "media": "دوست دارید دربارهٔ چه موضوعی صحبت کنیم؟ اگر زمان ضبط و مخاطبان برنامه مشخص‌اند، برایم بنویسید.", "brand": "از هدف کمپین، مخاطبان، محتوای موردنظرتان و زمان‌بندی آن بگویید.", "events": "چه نقشی برای من در نظر دارید؟ دربارهٔ موضوع، شیوهٔ برگزاری و زمان پیشنهادی بنویسید.", "education": "هدفتان چیست و در کدام مرحله به راهنمایی نیاز دارید؟ اگر مهلت مشخصی دارید، تاریخش را هم بنویسید.", "general": "دوست دارید دربارهٔ چه چیزی با من صحبت کنید؟"}
   } : {
     title:'Let’s start a conversation',intro:'Share a few details about how I can help.',
     name:'Full name',email:'Email address',phone:'Phone number (with country code)',topic:'Enquiry type',
@@ -19,8 +20,9 @@
     error:'We couldn’t confirm your submission. Please click “Send enquiry” again or contact me on Telegram.',
     setup:'The form is currently unavailable. Please contact me on Telegram.',telegram:'Contact on Telegram',
     invalid:'Please enter a phone number including your country code.',
-    types:{general:'General enquiry',teaching:'Online classes / initial assessment',vellum:'Vellum House consultation',collaboration:'Collaboration / science event'},
-    hints:{general:'Briefly tell me what you have in mind.',teaching:'Which subject or language? Include your current level, learning goal and preferred class times.',vellum:'Share the student’s education stage, goals and any deadlines. If enquiring for someone else, mention your relationship.',collaboration:'Briefly describe your project or event and include any proposed dates or deadlines.'}
+    types:{"research": "Research Opportunities & Collaboration", "media": "Media, Podcasts & Interviews", "brand": "Brand Partnerships & Sponsorships", "events": "Speaking, Events & Scientific Consulting", "education": "Education & Academic Guidance", "general": "Other Enquiries"},
+    fields:{"research": "Institution or research group", "media": "Programme or channel", "brand": "Brand or agency", "events": "Event or project", "education": "Current educational stage", "general": "Subject"},
+    hints:{"research": "What question are you investigating, and how could I contribute?", "media": "What would you like to discuss? Include the audience and recording date if known.", "brand": "Tell me about the campaign, your audience, the content you need and the timeline.", "events": "What role do you have in mind? Include the subject, format and proposed dates.", "education": "Tell me about your goals, current studies and any deadlines.", "general": "What would you like to ask or share?"}
   };
   const dialog = document.createElement('dialog');
   dialog.className = 'enquiry-dialog';
@@ -35,7 +37,8 @@
         <label>${t.zone}<input name="zone" autocomplete="address-level2" maxlength="100"></label>
       </div>
       <label>${t.topic}<select name="topic">${Object.entries(t.types).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
-      <label>${t.message}<textarea name="message" rows="3" required maxlength="2500" aria-describedby="enquiry-hint"></textarea></label>
+      <label><span id="extra-label"></span><input name="extra" maxlength="120" dir="auto"></label>
+      <label>${t.message}<textarea name="message" rows="3" required maxlength="2200" aria-describedby="enquiry-hint"></textarea></label>
       <p id="enquiry-hint" class="small"></p>
       <div class="enquiry-trap" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <button class="button primary" type="submit">${t.send}</button>
@@ -48,13 +51,22 @@
   const submit = form.querySelector('[type=submit]');
   let trigger, busy=false, submitted=false, requestId='', pendingPayload=null;
   const freshId = () => crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
-  const hint = () => { dialog.querySelector('#enquiry-hint').textContent=t.hints[form.elements.topic.value]; };
+  const extraValues=new Map();
+  let selected;
+  const hint = () => {
+    if(selected)extraValues.set(selected,form.elements.extra.value);
+    selected=form.elements.topic.value;
+    form.elements.extra.value=extraValues.get(selected)||'';
+    dialog.querySelector('#extra-label').textContent=t.fields[selected]+(fa?' (اختیاری)':' (optional)');
+    dialog.querySelector('#enquiry-hint').textContent=t.hints[selected];
+    dialog.querySelector('#enquiry-title').textContent=t.types[selected];
+  };
   const validEndpoint = () => /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(window.REY_FORM_ENDPOINT || '');
   form.elements.topic.addEventListener('change',hint);
   form.elements.phone.addEventListener('input',()=>form.elements.phone.setCustomValidity(''));
   document.querySelectorAll('[data-enquiry]').forEach(link=>link.addEventListener('click',event=>{
     event.preventDefault(); trigger=link;
-    if(submitted){form.reset();submitted=false;requestId='';pendingPayload=null;}
+    if(submitted){form.reset();extraValues.clear();selected=null;submitted=false;requestId='';pendingPayload=null;}
     form.hidden=false;
     if(!pendingPayload){form.elements.topic.value=link.dataset.enquiry; hint();}
     status.textContent=validEndpoint()?'':t.setup;
@@ -71,6 +83,15 @@
     if(!/^\+?[\d\s().-]{7,40}$/.test(phone) || phone.replace(/\D/g,'').length<7){form.elements.phone.setCustomValidity(t.invalid);form.elements.phone.reportValidity();return;}
     if(!form.reportValidity())return;
     const current={...Object.fromEntries(new FormData(form)),phone,language:fa?'fa':'en',source:location.origin+location.pathname+location.hash};
+    if(!pendingPayload){
+      if(!current.message.trim()){form.elements.message.focus();return;}
+      const key=current.topic;
+      const label=t.types[key];
+      const extra=current.extra.trim();
+      current.topic=({research:'collaboration',media:'collaboration',brand:'collaboration',events:'collaboration',education:location.pathname.includes('vellum-house')?'vellum':'teaching',general:'general'})[key];
+      current.message=['['+label+']',extra?t.fields[key]+': '+extra:'',current.message.trim()].filter(Boolean).join('\n');
+      delete current.extra;
+    }
     // Freeze an uncertain request for retries; one ID always represents the same enquiry.
     if(!pendingPayload){requestId=freshId();pendingPayload={...current,id:requestId};}
     busy=true; submit.disabled=true;submit.textContent=t.sending;status.textContent='';fallback.hidden=true;
