@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://reyhanehvojoudi.ir/sitemap.xml
