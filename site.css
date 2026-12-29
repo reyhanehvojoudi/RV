@@ -283,3 +283,24 @@ main .hero-copy .recent{max-width:640px;margin-inline:auto}
 #contact #topics{font-size:clamp(1.24rem,3vw,1.5rem)!important}
 #contact .booking .button{text-wrap:balance}
 @media(min-width:761px) and (max-width:980px){.hero .eyebrow>*+*:before{content:none}.hero .hero-copy .eyebrow{gap:4px 18px}}
+
+/* Justify paragraphs, with natural final lines in the document direction. */
+main section p:not(.eyebrow,.journal,.authors,.vh-tagline,.card-foot,.booking p,.instagram-bar p),
+.enquiry-dialog #enquiry-hint,footer details p{
+  text-align:justify;
+  text-align-last:start;
+  text-justify:auto;
+  text-wrap:pretty;
+}
+html[lang=en] main section p:not(.eyebrow,.journal,.authors,.vh-tagline){
+  hyphens:auto;
+  hyphenate-limit-chars:8 4 3;
+}
+main .hero-copy :is(p.hero-line,p.hero-intro,p.hero-intro.recent){
+  max-width:620px;
+  margin-inline:auto;
+  letter-spacing:normal;
+  text-align-last:center;
+}
+main .hero-copy .recent .phrase{display:inline;white-space:nowrap}
+main .vh-heading>p[id],main .vh-consultation p{max-width:620px;margin-inline:auto}
