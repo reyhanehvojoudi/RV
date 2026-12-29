@@ -19,14 +19,14 @@ const groups=isPersian?{
  research:[['research','حوزه‌های پژوهشی'],['publications','مقالات'],['journey','سوابق پژوهشی'],['achievements','دستاوردها'],['skills','مهارت‌ها']],
  science:[['stories','ویدئوهای علمی'],['filyc','فیلم و فیزیک | FilYc'],['tr-bookclub','باشگاه کتاب TR']],
  teaching:[['teaching','تدریس و دوره‌ها'],['teaching-approach','تجربه و رویکرد آموزشی'],['teaching-consultation','ارزیابی و مشاوره']],
- business:[['vh-services','شیوهٔ کار'],['vh-consultation','مشاورهٔ رایگان']],
+ business:[['vellum-house','آشنایی با ولوم هاوس'],['vh-services','خدمات'],['vh-roadmap','مسیر همکاری'],['vh-consultation','مشاورهٔ اولیه']],
  contact:[['contact','تماس']]
 }:{
  about:[['about','About Me']],
  research:[['research','Research Areas'],['publications','Publications'],['journey','Research Experience'],['achievements','Achievements'],['skills','Skills']],
  science:[['stories','Science Videos'],['filyc','Film & Physics · FilYc'],['tr-bookclub','TR Book Club']],
  teaching:[['teaching','Teaching & Courses'],['teaching-approach','Experience & Approach'],['teaching-consultation','Assessment & Consultation']],
- business:[['vh-services','Our approach'],['vh-consultation','Free consultation']],
+ business:[['vellum-house','Overview'],['vh-services','Services'],['vh-roadmap','The Roadmap'],['vh-consultation','Initial Consultation']],
  contact:[['contact','Contact']]
 };
 function showView(moveFocus=false){
@@ -40,7 +40,7 @@ function showView(moveFocus=false){
   document.body.classList.toggle('home-view',!view);
   viewLinks.replaceChildren();
   (groups[view]||[]).forEach(([anchor,label])=>{
-    const link=document.createElement('a');link.href='#'+anchor;link.textContent=label;
+    const link=document.createElement('a');link.href=anchor==='vellum-house'?'https://vhouse.ir/':'#'+anchor;link.textContent=label;
     if(anchor===id)link.setAttribute('aria-current','location');
     viewLinks.append(link);
   });

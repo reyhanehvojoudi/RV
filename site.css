@@ -176,13 +176,3 @@ body.enquiry-open{overflow:hidden}
 .enquiry-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 .enquiry-fallback{display:inline-block;margin-top:8px}
 @media(max-width:480px){.enquiry-dialog{padding:25px 20px}.enquiry-grid{grid-template-columns:1fr;gap:0}.enquiry-dialog h2{font-size:1.4rem}}
-
-/* Keep the original composition and give longer bilingual labels room. */
-.cofounder{white-space:nowrap}
-.highlight{margin:0 0 36px}
-#contact .actions{margin:24px auto;justify-content:center}
-#contact .contact-links{margin-top:28px}
-.vh-heading{margin-bottom:20px;padding-bottom:0;border-bottom:0}
-#vh-services,#vh-roadmap{scroll-margin-top:95px}
-#stories .teaching-enquiry{margin-bottom:36px}
-@media(max-width:760px){.hero-content .eyebrow{max-width:none!important;text-wrap:balance}.role-divider{display:none}.cofounder{display:block}.hero-copy .hero-paths a{white-space:normal}}
