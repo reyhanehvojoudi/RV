@@ -259,8 +259,12 @@ main .hero-copy .recent{max-width:640px;margin-inline:auto}
 .hero .hero-copy .eyebrow{display:flex;flex-wrap:wrap;gap:0 .8em;justify-content:center;align-items:center}
 .hero .eyebrow>*{white-space:nowrap}
 .hero .eyebrow>*+*:before{content:"·";margin-inline-end:.8em;color:var(--gold)}
-.site-header #navigation .cv-link{border:1px solid #e6ba83aa;color:#f5d8ad;border-radius:4px;padding:7px 12px;white-space:nowrap;text-align:center}
-.site-header #navigation .cv-link:hover{background:#e6ba8318}
+.site-header #navigation .cv-link{display:inline-flex;align-items:center;gap:8px;color:var(--gold);white-space:nowrap}
+.site-header #navigation .cv-link:hover{color:var(--text)}
+[dir="rtl"] .cv-link svg{transform:scaleX(-1)}
+@media(max-width:1100px){
+  .site-header #navigation .cv-link{border-top:1px solid var(--line);padding:16px 6px 6px;min-height:44px}
+}
 .hero .hero-line{max-width:750px;margin-inline:auto}
 #contact{max-width:1020px}
 #contact .booking{padding:18px 22px;display:flex;gap:16px;justify-content:space-between;align-items:center;border-block:1px solid #efd6b340;margin-block:30px}
